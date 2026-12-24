@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bot Evaluator",
+    "description": "Read-only statistics for project groups (tokens, quality, task completion) and a report viewer. Only Chief and the Evaluator Bot can call the statistics tools.",
+    "detail": "docs/DETAIL.md"
+  }
+}

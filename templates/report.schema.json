@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/bot-evaluator/report-v1.schema.json",
+  "title": "bot-evaluator.report/v1",
+  "type": "object",
+  "required": ["schema", "reportId", "generatedAt", "generatedBy", "trigger", "projectGroup", "metricsStatus", "metricsEffectiveSince", "stats"],
+  "properties": {
+    "schema": { "const": "bot-evaluator.report/v1" },
+    "reportId": { "type": "string" },
+    "generatedAt": { "type": "string" },
+    "generatedBy": { "type": "string" },
+    "trigger": { "type": "string", "enum": ["stage-review", "project-end", "user-request", "acceptance-sample"] },
+    "projectGroup": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": { "id": { "type": "string" }, "name": { "type": "string" } }
+    },
+    "title": { "type": "string" },
+    "metricsStatus": { "const": "effective" },
+    "metricsEffectiveSince": { "const": "2026-12-24" },
+    "pendingMetricItems": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "array", "items": { "type": "string" } },
+    "stages": { "type": "array", "items": { "type": "object" } },
+    "stats": {
+      "type": "object",
+      "required": ["schema", "scope", "coverage", "samples", "metrics", "ownerDefinitions", "tokens", "quality", "stages", "snapshots"],
+      "properties": {
+        "schema": { "const": "bot-evaluator.stats/v1" },
+        "metrics": {
+          "type": "object",
+          "required": ["status"],
+          "properties": { "status": { "const": "effective" } }
+        },
+        "tokens": {
+          "type": "object",
+          "required": ["totals"],
+          "properties": {
+            "totals": {
+              "type": "object",
+              "required": ["evaluatedBots", "groupOverhead", "evaluator", "projectGroup"],
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        },
+        "quality": { "type": "object", "additionalProperties": true },
+        "stages": { "type": "array", "items": { "type": "object" } },
+        "snapshots": { "type": "object", "additionalProperties": true }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

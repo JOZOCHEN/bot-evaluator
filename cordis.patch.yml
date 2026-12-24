@@ -1,0 +1,7 @@
+# bot-evaluator: read-only statistics tools and a Settings page (config + reports).
+# The host row id/name must match the package name; the browser half is discovered
+# from package.json "dsh.client".
+- insert:
+    - id: bot-evaluator
+      name: "bot-evaluator"
+      config: {}

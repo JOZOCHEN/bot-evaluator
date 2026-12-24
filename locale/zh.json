@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bot Evaluator",
+    "description": "按项目群只读统计 Token、质量与任务完成情况，并提供报告查看页。统计工具仅 Chief 与 Evaluator Bot 可调用。",
+    "detail": "docs/DETAIL.md"
+  }
+}
